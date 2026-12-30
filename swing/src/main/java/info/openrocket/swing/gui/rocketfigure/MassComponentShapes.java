@@ -191,18 +191,41 @@ public class MassComponentShapes extends RocketComponentShapes {
 		return newShape;
 	}
 
-	private static Shape[] addRecoveryWaddingSymbol(Shape[] baseShape){
-		Shape[] newShape = new Shape[baseShape.length+3];
-		int offset=baseShape.length;
-		System.arraycopy(baseShape, 0, newShape, 0, baseShape.length);
-		Rectangle2D bounds = baseShape[0].getBounds2D();
-		Double vMargin=bounds.getHeight()/8;
-		Double hMargin=bounds.getWidth()/8;
+	private static Shape[] addRecoveryWaddingSymbol(Shape[] baseShape) {
+		int offset = baseShape.length;
+		Shape[] newShape = new Shape[offset + 1];
+		System.arraycopy(baseShape, 0, newShape, 0, offset);
 
+		Rectangle2D b = baseShape[0].getBounds2D();
+		double cx = b.getCenterX();
+		double cy = b.getCenterY();
+		double r = Math.min(b.getWidth(), b.getHeight()) * 0.4;
 
-		newShape[offset]= new RoundRectangle2D.Double(bounds.getX()+hMargin, bounds.getY()+vMargin,bounds.getWidth()-2*hMargin,bounds.getHeight()-2*vMargin, 15, 5);
-		newShape[offset+1]= new RoundRectangle2D.Double(bounds.getX()+hMargin+vMargin, bounds.getY()+2*vMargin,bounds.getWidth()-2*hMargin-2*vMargin,bounds.getHeight()-4*vMargin, 15, 5);
-		newShape[offset+2]= new Rectangle2D.Double(bounds.getCenterX()-1.5*hMargin, bounds.getCenterY()+1.5*vMargin, 3*hMargin, 2*vMargin);
+		Path2D.Double ball = new Path2D.Double();
+
+		// Points are x,y pairs relative to the center, scaled by r
+		java.util.function.Consumer<double[]> addLine = p -> {
+			ball.moveTo(cx + p[0] * r, cy + p[1] * r);
+			for (int i = 2; i < p.length; i += 2) {
+				ball.lineTo(cx + p[i] * r, cy + p[i + 1] * r);
+			}
+		};
+
+		// Outline
+		addLine.accept(new double[] {
+				-.95, .15,  -.70, .55,  -.75, .80,  -.30, .75,
+				.05, 1.0,   .40, .72,   .80, .68,   .72, .30,
+				1.0, -.05,   .70, -.35,  .75, -.75,  .30, -.72,
+				0, -1.0,   -.35, -.70, -.80, -.65, -.70, -.25});
+		ball.closePath();
+
+		// Creases
+		addLine.accept(new double[] {-.70, .55,  -.20, .25,  .05, .45,  .40, .72});
+		addLine.accept(new double[] {-.20, .25,  -.30, -.25, -.70, -.25});
+		addLine.accept(new double[] {-.30, -.25,  .20, -.35,  .30, -.72});
+		addLine.accept(new double[] { .05, .45,   .35, .05,   .72, .30});
+
+		newShape[offset] = ball;
 		return newShape;
 	}
 
