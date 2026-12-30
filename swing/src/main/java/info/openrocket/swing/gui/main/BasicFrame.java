@@ -1777,11 +1777,7 @@ private static final Translator trans = Application.getTranslator();
 
 			File file = FileHelper.forceExtension(selectedFile, RASAeroCommonConstants.FILE_EXTENSION);
 			if (FileHelper.confirmWrite(file, selectedFile, BasicFrame.this)) {
-				boolean result = saveAsRASAero(file);
-				if (!result) {
-					file.delete();
-				}
-				return result;
+				return saveAsRASAero(file);
 			}
 			return false;
 		} finally {
@@ -1800,12 +1796,6 @@ private static final Translator trans = Application.getTranslator();
 			JPanel panel = new JPanel(new MigLayout());
 			panel.add(new StyledLabel(trans.get("SaveRASAeroWarningDialog.txt1")), "wrap");
 			final JCheckBox check = new JCheckBox(trans.get("SaveRASAeroWarningDialog.donotshow"));
-			check.addActionListener(new ActionListener() {
-				@Override
-				public void actionPerformed(ActionEvent e) {
-					prefs.setShowRASAeroFormatWarning(!check.isSelected());
-				}
-			});
 			panel.add(check);
 			int sel = JOptionPane.showOptionDialog(BasicFrame.this,
 					panel,
@@ -1816,9 +1806,10 @@ private static final Translator trans = Application.getTranslator();
 					null, // options
 					null // default option
 			);
-			if (sel == 1) {
+			if (sel != JOptionPane.OK_OPTION) {
 				return false;
 			}
+			prefs.setShowRASAeroFormatWarning(!check.isSelected());
 		}
 
 		StorageOptions options = new StorageOptions();
@@ -1914,12 +1905,6 @@ private static final Translator trans = Application.getTranslator();
 			JPanel panel = new JPanel(new MigLayout());
 			panel.add(new StyledLabel(trans.get("SaveRktWarningDialog.txt1")), "wrap");
 			final JCheckBox check = new JCheckBox(trans.get("SaveRktWarningDialog.donotshow"));
-			check.addActionListener(new ActionListener() {
-				@Override
-				public void actionPerformed(ActionEvent e) {
-					prefs.setShowRockSimFormatWarning(!check.isSelected());
-				}
-			});
 			panel.add(check);
 			int sel = JOptionPane.showOptionDialog(BasicFrame.this,
 					panel,
@@ -1930,9 +1915,10 @@ private static final Translator trans = Application.getTranslator();
 					null, // options
 					null // default option
 					);
-			if ( sel == 1  ) {
+			if (sel != JOptionPane.OK_OPTION) {
 				return false;
 			}
+			prefs.setShowRockSimFormatWarning(!check.isSelected());
 		}
 
 		StorageOptions options = new StorageOptions();
@@ -2288,14 +2274,11 @@ private static final Translator trans = Application.getTranslator();
 		document.getDefaultStorageOptions().clearThumbnailImage();
 
 		document.getDefaultStorageOptions().setFileType(FileType.OPENROCKET);
-		SaveFileWorker worker = new SaveFileWorker(document, file, ROCKET_SAVER, previewRenderer, thumbnailRenderer);
+		SaveFileWorker worker = new SaveFileWorker(document, file, new GeneralRocketSaver(), previewRenderer, thumbnailRenderer);
 
 		if (!SwingWorkerDialog.runWorker(BasicFrame.this, "Saving file",
-				"Writing " + file.getName() + "...", worker)) {
-
-			// User cancelled the save
-			log.info(Markers.USER_MARKER, "User cancelled the save, deleting the file");
-			file.delete();
+				"Writing " + file.getName() + "...", worker, worker::cancelSave)) {
+			log.info(Markers.USER_MARKER, "User cancelled the save");
 			return false;
 		}
 

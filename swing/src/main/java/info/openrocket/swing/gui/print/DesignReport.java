@@ -26,6 +26,7 @@ import org.slf4j.LoggerFactory;
 
 import com.itextpdf.text.Document;
 import com.itextpdf.text.DocumentException;
+import com.itextpdf.text.ExceptionConverter;
 import com.itextpdf.text.Element;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.Rectangle;
@@ -36,6 +37,7 @@ import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
 
 import info.openrocket.core.document.OpenRocketDocument;
+import info.openrocket.core.document.OpenRocketDocumentFactory;
 import info.openrocket.core.document.Simulation;
 import info.openrocket.core.formatting.RocketDescriptor;
 import info.openrocket.core.masscalc.MassCalculator;
@@ -206,7 +208,11 @@ public class DesignReport {
 		updateColors();
 		this.document = theIDoc;
 		this.rocketDocument = theRocDoc;
-		this.panel = new RocketPanel(this.rocketDocument);
+		// The diagram and motor tables change active stages. Keep those changes on a
+		// report copy, while explicit simulation updates still use the original document.
+		Rocket reportRocket = theRocDoc.getRocket().copyWithOriginalID();
+		reportRocket.getSelectedConfiguration().setAllStages();
+		this.panel = new RocketPanel(OpenRocketDocumentFactory.createDocumentFromRocket(reportRocket));
 		this.rotation = figureRotation;
 		this.runOutOfDateSimulations = runOutOfDateSims;
 		this.updateExistingSimulations = updateExistingSims;
@@ -228,9 +234,8 @@ public class DesignReport {
 		
 		PrintUtilities.addText(document, PrintUtilities.BIG_BOLD, ROCKET_DESIGN);
 		
-		Rocket rocket = rocketDocument.getRocket();
+		Rocket rocket = panel.getDocument().getRocket();
 		final FlightConfiguration configuration = rocket.getSelectedConfiguration();
-		configuration.setAllStages();
 		PdfContentByte canvas = writer.getDirectContent();
 		
 		final PrintFigure figure = new PrintFigure(rocket);
@@ -252,7 +257,7 @@ public class DesignReport {
 		
 		float initialY = canvas.getYTLM();
 		
-		canvas.showText(rocketDocument.getRocket().getName());
+		canvas.showText(rocket.getName());
 		
 		canvas.newlineShowText(STAGES);
 		canvas.showText("" + rocket.getStageCount());
@@ -315,7 +320,7 @@ public class DesignReport {
 				firstMotor = false;
 			}
 		} catch (DocumentException e) {
-			log.error("Could not modify document.", e);
+			throw new ExceptionConverter(e);
 		}
 	}
 	
@@ -585,7 +590,7 @@ public class DesignReport {
 				c.setTop(0);
 				parent.addCell(c);
 			} catch (DocumentException e) {
-				log.error("Could not add flight data to document.", e);
+				throw new ExceptionConverter(e);
 			}
 		}
 	}
