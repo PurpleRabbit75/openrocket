@@ -482,6 +482,9 @@ public class Icons {
 					SVG_THEME_COLOR_RGB, SVG_DEFAULT_COLOR_KEY,
 					0x2D2DBD, "OR.icons.tintColor"
 			));
+	public static final Icon RECOVERY_WADDING = loadSvgIcon(
+			"pix/icons/lucide/origami.svg",
+			"Configure Display");
 
 	// MANUFACTURERS ICONS
 	public static final Icon RASAERO = loadImageIcon("pix/icons/RASAero_16.png", "RASAero Icon");

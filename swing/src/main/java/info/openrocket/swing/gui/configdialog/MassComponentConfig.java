@@ -55,7 +55,8 @@ public class MassComponentConfig extends RocketComponentConfig {
 						MassComponent.MassComponentType.TRACKER,
 						MassComponent.MassComponentType.PAYLOAD,
 						MassComponent.MassComponentType.RECOVERYHARDWARE,
-						MassComponent.MassComponentType.BATTERY});
+						MassComponent.MassComponentType.RECOVERYWADDING,
+						MassComponent.MassComponentType.BATTERY,});
 		register(em);
 		final JComboBox<MassComponent.MassComponentType> typecombo = new JComboBox<>(em);
 

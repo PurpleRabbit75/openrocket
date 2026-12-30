@@ -24,6 +24,7 @@ public class MassComponent extends MassObject {
 		TRACKER(Application.getTranslator().get("MassComponent.Tracker")),
 		PAYLOAD(Application.getTranslator().get("MassComponent.Payload")),
 		RECOVERYHARDWARE(Application.getTranslator().get("MassComponent.RecoveryHardware")),
+		RECOVERYWADDING(Application.getTranslator().get("MassComponent.RecoveryWadding")),
 		BATTERY(Application.getTranslator().get("MassComponent.Battery"));
 
 		private final String title;

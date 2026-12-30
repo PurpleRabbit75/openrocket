@@ -55,6 +55,9 @@ public class MassComponentShapes extends RocketComponentShapes {
 		case RECOVERYHARDWARE:
 			s = addRecoveryHardwareSymbol(s);
 			break;
+        case RECOVERYWADDING:
+            s = addRecoveryWaddingSymbol(s);
+            break;
 		case PAYLOAD:
 			s = addPayloadSymbol(s);
 			break;
@@ -182,6 +185,21 @@ public class MassComponentShapes extends RocketComponentShapes {
 		Double hMargin=bounds.getWidth()/8;
 		
 	
+		newShape[offset]= new RoundRectangle2D.Double(bounds.getX()+hMargin, bounds.getY()+vMargin,bounds.getWidth()-2*hMargin,bounds.getHeight()-2*vMargin, 15, 5);
+		newShape[offset+1]= new RoundRectangle2D.Double(bounds.getX()+hMargin+vMargin, bounds.getY()+2*vMargin,bounds.getWidth()-2*hMargin-2*vMargin,bounds.getHeight()-4*vMargin, 15, 5);
+		newShape[offset+2]= new Rectangle2D.Double(bounds.getCenterX()-1.5*hMargin, bounds.getCenterY()+1.5*vMargin, 3*hMargin, 2*vMargin);
+		return newShape;
+	}
+
+	private static Shape[] addRecoveryWaddingSymbol(Shape[] baseShape){
+		Shape[] newShape = new Shape[baseShape.length+3];
+		int offset=baseShape.length;
+		System.arraycopy(baseShape, 0, newShape, 0, baseShape.length);
+		Rectangle2D bounds = baseShape[0].getBounds2D();
+		Double vMargin=bounds.getHeight()/8;
+		Double hMargin=bounds.getWidth()/8;
+
+
 		newShape[offset]= new RoundRectangle2D.Double(bounds.getX()+hMargin, bounds.getY()+vMargin,bounds.getWidth()-2*hMargin,bounds.getHeight()-2*vMargin, 15, 5);
 		newShape[offset+1]= new RoundRectangle2D.Double(bounds.getX()+hMargin+vMargin, bounds.getY()+2*vMargin,bounds.getWidth()-2*hMargin-2*vMargin,bounds.getHeight()-4*vMargin, 15, 5);
 		newShape[offset+2]= new Rectangle2D.Double(bounds.getCenterX()-1.5*hMargin, bounds.getCenterY()+1.5*vMargin, 3*hMargin, 2*vMargin);

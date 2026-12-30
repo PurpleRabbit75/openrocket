@@ -262,7 +262,9 @@ public class UITheme {
         String getComponentIconMassPayload();
         String getComponentIconMassFlightComp();
         String getComponentIconMassRecoveryHardware();
+        String getComponentIconMassRecoveryWadding();
         String getComponentIconMassTracker();
+
 
         // Static list of listeners (weak to avoid leaks)
         static List<WeakReference<Runnable>> themeChangeListeners = new ArrayList<>();
@@ -730,6 +732,10 @@ public class UITheme {
                 return "recovery-hardware";
             }
             @Override
+            public String getComponentIconMassRecoveryWadding() {
+                return "recovery-wadding";
+            }
+            @Override
             public String getComponentIconMassTracker() {
                 return "tracker";
             }
@@ -1123,6 +1129,10 @@ public class UITheme {
             @Override
             public String getComponentIconMassRecoveryHardware() {
                 return "recovery-hardware_dark";
+            }
+            @Override
+            public String getComponentIconMassRecoveryWadding() {
+                return "recovery-wadding_dark";
             }
             @Override
             public String getComponentIconMassTracker() {
@@ -1521,6 +1531,10 @@ public class UITheme {
             @Override
             public String getComponentIconMassRecoveryHardware() {
                 return DARK.getComponentIconMassRecoveryHardware();
+            }
+            @Override
+            public String getComponentIconMassRecoveryWadding() {
+                return DARK.getComponentIconMassRecoveryWadding();
             }
             @Override
             public String getComponentIconMassTracker() {
@@ -1926,12 +1940,16 @@ public class UITheme {
                 return getCurrentTheme().getComponentIconMassRecoveryHardware();
             }
             @Override
+            public String getComponentIconMassRecoveryWadding() {
+                return getCurrentTheme().getComponentIconMassRecoveryWadding();
+            }
+            @Override
             public String getComponentIconMassTracker() {
                 return getCurrentTheme().getComponentIconMassTracker();
             }
         };
 
-		@Override
+        @Override
 		public Color getStatusColor(Status status) {
 			switch (status) {
 			case ABORTED:

@@ -77,6 +77,7 @@ public class ComponentIcons {
 	private static String mass_payload;
 	private static String mass_flight_comp;
 	private static String mass_recovery_hardware;
+	private static String mass_recovery_wadding;
 	private static String mass_tracker;
 
 	private static final HashMap<Class<?>, ImageIcon> SMALL_ICONS = new HashMap<>();
@@ -121,6 +122,7 @@ public class ComponentIcons {
 		mass_payload = GUIUtil.getUITheme().getComponentIconMassPayload();
 		mass_flight_comp = GUIUtil.getUITheme().getComponentIconMassFlightComp();
 		mass_recovery_hardware = GUIUtil.getUITheme().getComponentIconMassRecoveryHardware();
+		mass_recovery_wadding = GUIUtil.getUITheme().getComponentIconMassRecoveryWadding();
 		mass_tracker = GUIUtil.getUITheme().getComponentIconMassTracker();
 		reloadIcons();
 	}
@@ -188,6 +190,8 @@ public class ComponentIcons {
 				trans.get("ComponentIcons.Flightcomputer"), MassComponentType.FLIGHTCOMPUTER);
 		loadMassTypeIcon(mass_recovery_hardware,
 				trans.get("ComponentIcons.Recoveryhardware"), MassComponentType.RECOVERYHARDWARE);
+		loadMassTypeIcon(mass_recovery_wadding,
+				trans.get("ComponentIcons.Recoverywadding"), MassComponentType.RECOVERYWADDING);
 		loadMassTypeIcon(mass_tracker, trans.get("ComponentIcons.Tracker"), MassComponentType.TRACKER);
 	}
 
